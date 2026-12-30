@@ -15,6 +15,9 @@ jobs:
           # Pull the agent submodule so the extension-lifecycle tests
           # and the loader shim have the tree to exercise.
           submodules: recursive
+          # Preflight compares each extension with its version tag, and a
+          # shallow checkout has no tags.
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
